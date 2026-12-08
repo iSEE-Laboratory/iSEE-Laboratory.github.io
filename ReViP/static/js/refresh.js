@@ -1,5 +1,23 @@
 "use strict";
 
+// Keep page reloads starting cleanly at the top instead of getting stuck on a previous #hash (e.g. #demo).
+const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+if (navEntry && navEntry.type === 'reload') {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', event => {
+    const id = link.getAttribute('href').slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    event.preventDefault();
+    if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
 const header=document.getElementById('site-header');
 const menuToggle=document.getElementById('menu-toggle');
 const navigation=document.getElementById('site-nav');
@@ -69,7 +87,7 @@ async function renderResults() {
 }
 renderResults().catch(()=>{
   const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=11;
-  cell.textContent='The result table could not be loaded. Please see Table IV in the manuscript.';row.append(cell);document.querySelector('#fc-table tbody').append(row);
+  cell.textContent='The result table could not be loaded. Please see Table V in the manuscript.';row.append(cell);document.querySelector('#fc-table tbody').append(row);
 });
 
 if('IntersectionObserver' in window) {
