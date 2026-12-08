@@ -1,5 +1,5 @@
 {
-  "source": "ReViP manuscript, Table IV, 2026-10-19 local PDF",
+  "source": "ReViP manuscript, Table V, 2026-12-08 manuscript",
   "columns": ["drop_butter", "drop_cheese", "drop_bottle", "drop_carton", "drop_bowl_cabinet", "swap_butter", "swap_cheese", "relayout_bowl", "fcsr", "sr"],
   "methods": [
     {"name":"OpenVLA","family":"VLA","values":[12,30,16,6,2,0,0,12,10,9]},
