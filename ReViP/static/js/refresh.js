@@ -97,3 +97,140 @@ if('IntersectionObserver' in window) {
   }),{rootMargin:'-15% 0px -60% 0px',threshold:0});
   links.forEach(link=>{const section=document.querySelector(link.hash);if(section)observer.observe(section);});
 }
+
+
+/* Interactive 4-Step Paradigm Evolution (Progressive Reveal over Original Figure 2) */
+(function initParadigmStepper() {
+  const stage = document.getElementById('paradigm-stepper');
+  if (!stage) return;
+
+  const tabs = [...stage.querySelectorAll('[data-step-btn]')];
+  const hits = [...stage.querySelectorAll('[data-step-hit]')];
+  const takeaway = document.getElementById('paradigm-takeaway');
+  const counter = document.getElementById('paradigm-counter');
+  const playBtn = document.getElementById('paradigm-play');
+  const prevBtn = document.getElementById('paradigm-prev');
+  const nextBtn = document.getElementById('paradigm-next');
+  const zoomBtn = document.getElementById('paradigm-zoom');
+  const img = document.getElementById('paradigm-img');
+
+  const copy = {
+    1: {
+      tag: '(a)',
+      html: 'Vanilla VLAs may suffer from state-dominant bias in progress estimation, leading to false completion.'
+    },
+    2: {
+      tag: '(b)',
+      html: 'Externally assisted VLAs pause execution for high-cost modular assistance while remaining constrained by the base VLA.'
+    },
+    3: {
+      tag: '(c)',
+      html: 'ReViP internalizes visually grounded task progress via a parallel observer and adaptive modulation, directly improving the VLA’s own responsiveness to visual evidence.'
+    },
+    4: {
+      tag: '(d)',
+      html: 'ReViP-Flash further enables end-to-end, VLM-free real-time deployment.'
+    }
+  };
+
+  let currentStep = reducedMotion ? 4 : 1;
+  let timer = null;
+  let hasAutoPlayed = false;
+
+  function setStep(step) {
+    currentStep = Math.max(1, Math.min(4, step));
+    stage.dataset.step = String(currentStep);
+    counter.textContent = `${currentStep} / 4`;
+
+    tabs.forEach(tab => {
+      const s = Number(tab.dataset.stepBtn);
+      const active = s === currentStep;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    const info = copy[currentStep];
+    takeaway.innerHTML = `<span class="takeaway-step">${info.tag}</span><p>${info.html}</p>`;
+  }
+
+  function stopAutoPlay() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+    playBtn.classList.remove('is-playing');
+    playBtn.textContent = '▶ Play Evolution';
+  }
+
+  function startAutoPlay(fromStart = false) {
+    stopAutoPlay();
+    if (fromStart || currentStep >= 4) setStep(1);
+    playBtn.classList.add('is-playing');
+    playBtn.textContent = '❚❚ Pause';
+    timer = setInterval(() => {
+      if (currentStep < 4) setStep(currentStep + 1);
+      else stopAutoPlay();
+    }, 2600);
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (timer) stopAutoPlay();
+    else startAutoPlay(currentStep >= 4);
+  });
+  prevBtn.addEventListener('click', () => { stopAutoPlay(); setStep(currentStep === 1 ? 4 : currentStep - 1); });
+  nextBtn.addEventListener('click', () => { stopAutoPlay(); setStep(currentStep === 4 ? 1 : currentStep + 1); });
+  zoomBtn?.addEventListener('click', () => {
+    figureTrigger = zoomBtn;
+    document.getElementById('expanded-figure').src = img.currentSrc || img.src;
+    document.getElementById('expanded-figure').alt = img.alt;
+    document.getElementById('figure-caption').textContent = img.alt;
+    dialog.showModal();
+  });
+
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    stopAutoPlay();
+    setStep(Number(tab.dataset.stepBtn));
+  }));
+  hits.forEach(hit => hit.addEventListener('click', () => {
+    stopAutoPlay();
+    setStep(Number(hit.dataset.stepHit));
+  }));
+
+  setStep(currentStep);
+
+  if ('IntersectionObserver' in window && !reducedMotion) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !hasAutoPlayed) {
+          hasAutoPlayed = true;
+          startAutoPlay(true);
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.35 });
+    io.observe(stage);
+  }
+})();
+
+/* Method Architecture Interactive Spotlight */
+(function initMethodSpotlight() {
+  const wrap = document.getElementById('method-stage');
+  if (!wrap) return;
+  const tabs = [...wrap.querySelectorAll('[data-spot]')];
+  const cards = [...wrap.querySelectorAll('[data-module-card]')];
+
+  function setSpot(mode) {
+    wrap.dataset.spotlight = mode;
+    tabs.forEach(t => {
+      const active = t.dataset.spot === mode;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => setSpot(t.dataset.spot)));
+  cards.forEach(c => c.addEventListener('click', () => {
+    const mode = c.dataset.moduleCard;
+    setSpot(wrap.dataset.spotlight === mode ? 'all' : mode);
+  }));
+})();

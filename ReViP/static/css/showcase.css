@@ -1643,3 +1643,521 @@ footer > a:last-child {
     filter: none;
   }
 }
+
+
+/* ==========================================================================
+   Teaser Overview, Interactive 4-Step Paradigm Evolution & Method Spotlight
+   ========================================================================== */
+
+.teaser-overview {
+  margin: 28px 0 36px;
+}
+
+.teaser-overview button {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 28px rgba(31, 39, 41, 0.05);
+}
+
+.teaser-overview figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Interactive Paradigm Evolution Stage */
+.paradigm-stage {
+  margin-top: 40px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 14px 36px rgba(31, 39, 41, 0.06);
+}
+
+.paradigm-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.paradigm-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.paradigm-toolbar h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.2vw, 27px);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.paradigm-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.paradigm-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.paradigm-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.paradigm-play {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #f8f8f5;
+}
+
+.paradigm-play:hover,
+.paradigm-play.is-playing {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.paradigm-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.paradigm-nav-group .paradigm-btn {
+  padding: 8px 12px;
+}
+
+.paradigm-counter {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+  min-width: 38px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.paradigm-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+
+.paradigm-tab {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.paradigm-tab span {
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.paradigm-tab:hover {
+  border-color: #bfc6bc;
+  color: var(--ink);
+}
+
+.paradigm-tab.is-active {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #f8f8f5;
+  box-shadow: 0 6px 16px rgba(35, 39, 34, 0.14);
+}
+
+.paradigm-tab.is-active[data-step-btn="3"],
+.paradigm-tab.is-active[data-step-btn="4"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(173, 87, 40, 0.24);
+}
+
+.paradigm-canvas {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.paradigm-canvas img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.paradigm-canvas .veil {
+  position: absolute;
+  background: rgba(248, 248, 245, 0.90);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  pointer-events: none;
+  transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.4s ease;
+}
+
+/* Left veil: slides down row by row over (b), (c), (d) */
+.paradigm-canvas .veil-left {
+  left: 0;
+  width: 72.1%;
+  bottom: 0;
+  border-top: 1.5px dashed rgba(173, 87, 40, 0.45);
+}
+
+/* Right veil: slides right bar by bar over Others, ReViP, Flash */
+.paradigm-canvas .veil-right {
+  top: 20%;
+  bottom: 0;
+  right: 0;
+  border-left: 1.5px dashed rgba(173, 87, 40, 0.38);
+}
+
+/* Dedicated micro-veils hiding the "+27.0" arrow & label until Step 3 (ReViP) */
+.paradigm-canvas .veil-gain-a,
+.paradigm-canvas .veil-gain-b {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  opacity: 0;
+}
+
+.paradigm-canvas .veil-gain-a {
+  left: 76.2%;
+  top: 24.2%;
+  width: 5.4%;
+  height: 11.4%;
+}
+
+.paradigm-canvas .veil-gain-b {
+  left: 81.4%;
+  top: 24.2%;
+  width: 5.4%;
+  height: 7.5%;
+}
+
+/* Step 1: reveal (a) Vanilla VLA + Base bar */
+.paradigm-stage[data-step="1"] .veil-left { top: 21.8%; opacity: 1; }
+.paradigm-stage[data-step="1"] .veil-right { left: 81.2%; opacity: 1; }
+.paradigm-stage[data-step="1"] .veil-gain-a,
+.paradigm-stage[data-step="1"] .veil-gain-b { opacity: 1; }
+
+/* Step 2: reveal (a)-(b) External-Assisted VLA + Others bar (keep +27.0 hidden!) */
+.paradigm-stage[data-step="2"] .veil-left { top: 46.8%; opacity: 1; }
+.paradigm-stage[data-step="2"] .veil-right { left: 86.6%; opacity: 1; }
+.paradigm-stage[data-step="2"] .veil-gain-a,
+.paradigm-stage[data-step="2"] .veil-gain-b { opacity: 1; }
+
+/* Step 3: reveal (a)-(c) ReViP + ReViP bar + +27.0 callout */
+.paradigm-stage[data-step="3"] .veil-left { top: 74.2%; opacity: 1; }
+.paradigm-stage[data-step="3"] .veil-right { left: 92.2%; opacity: 1; }
+.paradigm-stage[data-step="3"] .veil-gain-a,
+.paradigm-stage[data-step="3"] .veil-gain-b { opacity: 0; }
+
+/* Step 4: reveal entire figure (a)-(d) + Flash bar */
+.paradigm-stage[data-step="4"] .veil-left { top: 100%; opacity: 0; }
+.paradigm-stage[data-step="4"] .veil-right { left: 100%; opacity: 0; }
+.paradigm-stage[data-step="4"] .veil-gain-a,
+.paradigm-stage[data-step="4"] .veil-gain-b { opacity: 0; }
+
+.motivation-subblock {
+  margin-top: 44px;
+}
+
+.motivation-subhead {
+  margin-bottom: 18px;
+}
+
+.motivation-subhead h3 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 25px);
+  color: var(--ink);
+}
+
+.motivation-subhead p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+#motivation .overview-table-block {
+  margin-top: 44px;
+}
+
+.conclusion-block {
+  margin-bottom: 44px;
+}
+
+.conclusion-block .contributions-box {
+  margin-top: 14px;
+}
+
+/* Subtle focus ring highlighting the newly revealed left row */
+.row-focus-ring {
+  position: absolute;
+  left: 0.6%;
+  width: 71.0%;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px rgba(173, 87, 40, 0.14);
+  pointer-events: none;
+  transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+}
+
+.paradigm-stage[data-step="1"] .row-focus-ring { top: 0.8%; height: 20.6%; border-color: #6b7c8a; box-shadow: 0 0 0 3px rgba(107, 124, 138, 0.14); }
+.paradigm-stage[data-step="2"] .row-focus-ring { top: 22.2%; height: 24.2%; border-color: #b83227; box-shadow: 0 0 0 3px rgba(184, 50, 39, 0.14); }
+.paradigm-stage[data-step="3"] .row-focus-ring { top: 47.2%; height: 26.6%; border-color: #c86425; box-shadow: 0 0 0 3px rgba(200, 100, 37, 0.18); }
+.paradigm-stage[data-step="4"] .row-focus-ring { top: 74.6%; height: 24.4%; border-color: #166c5a; box-shadow: 0 0 0 3px rgba(22, 108, 90, 0.18); }
+
+/* Clickable row hitboxes on the left panel */
+.row-hitboxes {
+  position: absolute;
+  inset: 0 27.9% 0 0;
+}
+
+.row-hit {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Bottom Narrative Takeaway Bar */
+.paradigm-takeaway {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--dark);
+  color: #f4f3ec;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.takeaway-step {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(230, 160, 78, 0.18);
+  color: #f1c482;
+  white-space: nowrap;
+}
+
+.paradigm-takeaway p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ecebe4;
+  flex: 1;
+}
+
+.paradigm-takeaway strong {
+  color: #ffffff;
+}
+
+@keyframes revipPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 50, 39, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(184, 50, 39, 0); }
+}
+
+/* Method Interactive Spotlight */
+.spotlight-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.spotlight-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.spotlight-tab:hover {
+  color: var(--ink);
+}
+
+.spotlight-tab.is-active {
+  background: #ffffff;
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(31, 39, 41, 0.08);
+}
+
+.method-figure-wrap button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.spot-mask {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(248, 248, 245, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.spot-mask-left {
+  left: 0;
+  width: 66.2%;
+}
+
+.spot-mask-right {
+  right: 0;
+  width: 33.8%;
+}
+
+.method-spotlight[data-spotlight="vpg"] .spot-mask-right {
+  opacity: 1;
+}
+
+.method-spotlight[data-spotlight="saar"] .spot-mask-left {
+  opacity: 1;
+}
+
+.method-spotlight[data-spotlight="vpg"] [data-module-card="vpg"],
+.method-spotlight[data-spotlight="saar"] [data-module-card="saar"] {
+  border-color: var(--accent);
+  box-shadow: 0 10px 26px rgba(173, 87, 40, 0.12);
+}
+
+.method-spotlight[data-spotlight="vpg"] [data-module-card="saar"],
+.method-spotlight[data-spotlight="saar"] [data-module-card="vpg"] {
+  opacity: 0.55;
+}
+
+/* Qualitative Real-World Rollouts Figure in Dark Showcase */
+.real-qual-figure {
+  margin: 28px 0 26px;
+}
+
+.real-qual-figure button {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.real-qual-figure figcaption {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(246, 245, 238, 0.78);
+}
+
+.real-qual-figure figcaption strong {
+  color: #f6f5ee;
+}
+
+@media (max-width: 960px) {
+  .paradigm-grid {
+    grid-template-columns: 1fr;
+  }
+  .paradigm-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .paradigm-stage {
+    padding: 18px 16px;
+  }
+  .paradigm-tabs {
+    grid-template-columns: 1fr;
+  }
+  .pchart-bars {
+    height: 124px;
+    gap: 8px;
+  }
+}
+
+
+/* Keep Diagnostics heading cleanly on a single line on desktop */
+#diagnostics .section-heading {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+#diagnostics .section-heading h2 {
+  white-space: nowrap;
+  font-size: clamp(26px, 3.5vw, 46px);
+}
+
+#diagnostics .section-heading > p:last-child:not(.eyebrow) {
+  max-width: 720px;
+}
+
+@media (max-width: 760px) {
+  #diagnostics .section-heading h2 {
+    white-space: normal;
+  }
+}
