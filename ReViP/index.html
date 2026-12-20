@@ -49,11 +49,11 @@
       <span>Jiadong Yin<sup>1</sup></span>
       <span>Mu Lin<sup>4</sup></span>
       <a href="https://wyl2077.github.io/">Yi-Lin Wei<sup>1</sup></a>
-      <a href="https://jingdongwang2017.github.io/">Jingdong Wang</a>
-      <a href="https://www.isee-ai.cn/~zhwshi/">Wei-Shi Zheng<sup>1,2,5,6,†</sup></a>
+      <a href="https://jingdongwang2017.github.io/">Jingdong Wang<sup>5</sup></a>
+      <a href="https://www.isee-ai.cn/~zhwshi/">Wei-Shi Zheng<sup>1,2,6,7,†</sup></a>
     </div>
     <details class="affiliations"><summary>Affiliations &amp; contact</summary>
-      <p><sup>1</sup> Sun Yat-sen University · <sup>2</sup> Shenzhen Loop Area Institute · <sup>3</sup> Beijing Institute of Technology · <sup>4</sup> Tsinghua University · <sup>5</sup> Key Laboratory of Machine Intelligence and Advanced Computing, Ministry of Education · <sup>6</sup> Peng Cheng Laboratory</p>
+      <p><sup>1</sup> Sun Yat-sen University · <sup>2</sup> Shenzhen Loop Area Institute · <sup>3</sup> Beijing Institute of Technology · <sup>4</sup> Tsinghua University · <sup>5</sup> Zhongguancun Academy · <sup>6</sup> Key Laboratory of Machine Intelligence and Advanced Computing, Ministry of Education · <sup>7</sup> Peng Cheng Laboratory</p>
       <p>Zhuohao Li · <a href="mailto:lizhh268@mail2.sysu.edu.cn">lizhh268@mail2.sysu.edu.cn</a><br><sup>†</sup> Corresponding author · Wei-Shi Zheng · <a href="mailto:wszheng@ieee.org">wszheng@ieee.org</a></p>
     </details>
     <div class="resource-links">
@@ -92,27 +92,76 @@
 
 <section class="section wrap overview-section" id="overview">
   <div class="section-topline"><h2 class="eyebrow">01 · Overview</h2></div>
-  <div class="contributions-box" aria-label="Key contributions">
-    <p class="contributions-label">Key Contributions</p>
-    <div class="contributions-grid">
-      <article>
-        <span>01 · Benchmark &amp; Diagnostics</span>
-        <p>Formalize <em>false completion</em>, build the <strong>False-Completion Benchmark</strong>, and diagnose a <em>state-dominant progress bias</em>.</p>
-      </article>
-      <article>
-        <span>02 · ReViP &amp; ReViP-Flash</span>
-        <p>Internalize visual stage verification via <strong>Visual-Progress Grounding</strong> &amp; <strong>Attention Rebalancing</strong>, plus in-policy distillation.</p>
-      </article>
-      <article>
-        <span>03 · Plug-and-Play Gains</span>
-        <p>Achieve SOTA across simulation and real-world tasks on 3 VLA backbones with <strong>&lt;0.4% extra parameters</strong>.</p>
-      </article>
-    </div>
-  </div>
+  <figure class="wide-figure teaser-overview zoom-figure">
+    <button type="button" data-zoom aria-label="Expand the ReViP overview teaser figure"><img src="./static/images/refresh/teaser.png?v=7" width="2844" height="820" loading="lazy" alt="From false completion to closed-loop visual-progress rebalancing: Left (a-b) shows an object dropping unexpectedly during manipulation and an existing VLA continuing to false completion; Right shows ReViP closing the perception-action loop across heterogeneous VLAs to re-localize, re-pick, and place the target."></button>
+    <figcaption><strong>From false completion to closed-loop visual-progress rebalancing.</strong> <strong>Left (a–b):</strong> Under unexpected execution anomalies, existing VLAs may ignore conflicting visual evidence and proceed as if the task were complete (<em>false completion</em>). <strong>Right:</strong> ReViP closes the perception-action loop across heterogeneous VLAs via feature-wise context grounding and group-wise attention modulation.</figcaption>
+  </figure>
   <div class="overview-video">
     <div class="demo-header"><h3>Full Demo</h3></div>
-    <figure class="demo-frame" id="demo"><video controls playsinline preload="none" poster="./static/images/refresh/demo-poster.webp?v=5" aria-label="ReViP full project demo video"><source src="./static/demo/demo.mp4?v=5" type="video/mp4">Your browser does not support embedded video. <a href="./static/demo/demo.mp4">Download the video.</a></video></figure>
+    <figure class="demo-frame" id="demo"><video controls playsinline preload="none" poster="./static/images/refresh/demo-poster.webp?v=5" aria-label="ReViP full project demo video"><source src="./static/demo/demo.mp4?v=8" type="video/mp4">Your browser does not support embedded video. <a href="./static/demo/demo.mp4">Download the video.</a></video></figure>
   </div>
+</section>
+
+<section class="tinted" id="motivation"><div class="section wrap">
+  <div class="section-heading motivation-heading"><p class="eyebrow">02 · Motivation</p><h2>Empowering Vision-Language-Action Models to Respond to Visual Evidence</h2><p>Our core insight is to effectively ground policy context in visually verified task stages and adaptively rebalance multimodal conditioning during action generation.</p></div>
+
+  <div class="paradigm-stage" id="paradigm-stepper" data-step="1" aria-label="Progressive reveal of Figure 2 paradigm comparison">
+    <div class="paradigm-toolbar">
+      <div class="paradigm-toolbar-copy">
+        <span class="paradigm-kicker">Paradigm Evolution · Interactive Walkthrough</span>
+        <h3>From External Assistance to Internal Responsiveness</h3>
+      </div>
+      <div class="paradigm-controls">
+        <button type="button" class="paradigm-btn paradigm-play" id="paradigm-play" aria-label="Play paradigm evolution">▶ Play Evolution</button>
+        <div class="paradigm-nav-group" role="group" aria-label="Step navigation">
+          <button type="button" class="paradigm-btn" id="paradigm-prev" aria-label="Previous paradigm">←</button>
+          <span class="paradigm-counter" id="paradigm-counter">1 / 4</span>
+          <button type="button" class="paradigm-btn" id="paradigm-next" aria-label="Next paradigm">→</button>
+        </div>
+        <button type="button" class="paradigm-btn" id="paradigm-zoom" aria-label="View full unmasked figure">⤢ Full</button>
+      </div>
+    </div>
+
+    <div class="paradigm-tabs" role="tablist" aria-label="Select paradigm stage">
+      <button type="button" role="tab" class="paradigm-tab is-active" data-step-btn="1" aria-selected="true"><span>(a)</span> Vanilla VLA</button>
+      <button type="button" role="tab" class="paradigm-tab" data-step-btn="2" aria-selected="false"><span>(b)</span> External-Assisted VLA</button>
+      <button type="button" role="tab" class="paradigm-tab" data-step-btn="3" aria-selected="false"><span>(c)</span> Ours: ReViP</button>
+      <button type="button" role="tab" class="paradigm-tab" data-step-btn="4" aria-selected="false"><span>(d)</span> Ours: ReViP-Flash</button>
+    </div>
+
+    <div class="paradigm-canvas" id="paradigm-canvas">
+      <img id="paradigm-img" src="./static/images/refresh/intro3.png?v=7" width="2800" height="1636" loading="lazy" alt="From external assistance to internal responsiveness in VLAs: (a) Vanilla VLA suffers from state-dominant bias and false completion (36.0% SR, 0.045s); (b) External-Assisted VLA pauses for modular RGB-D/agent tools (50.0% SR, >9.5s); (c) ReViP internalizes visual progress via parallel observer and adaptive modulation (63.0% SR, +27.0%, 0.062s, 160x faster); (d) ReViP-Flash enables end-to-end VLM-free deployment (62.0% SR, 0.046s, 210x faster).">
+      <div class="veil veil-left" aria-hidden="true"></div>
+      <div class="veil veil-right" aria-hidden="true"></div>
+      <div class="veil veil-gain-a" aria-hidden="true"></div>
+      <div class="veil veil-gain-b" aria-hidden="true"></div>
+      <div class="row-focus-ring" aria-hidden="true"></div>
+      <div class="row-hitboxes" aria-hidden="true">
+        <button type="button" class="row-hit" data-step-hit="1" tabindex="-1" style="top:0%;height:21.8%"></button>
+        <button type="button" class="row-hit" data-step-hit="2" tabindex="-1" style="top:21.8%;height:25.0%"></button>
+        <button type="button" class="row-hit" data-step-hit="3" tabindex="-1" style="top:46.8%;height:27.4%"></button>
+        <button type="button" class="row-hit" data-step-hit="4" tabindex="-1" style="top:74.2%;height:25.8%"></button>
+      </div>
+    </div>
+
+    <div class="paradigm-takeaway" id="paradigm-takeaway" aria-live="polite">
+      <span class="takeaway-step">(a)</span>
+      <p>Vanilla VLAs may suffer from state-dominant bias in progress estimation, leading to false completion.</p>
+    </div>
+  </div>
+
+  <div class="motivation-subblock">
+    <div class="motivation-subhead">
+      <h3>False Completion in Action</h3>
+      <p>VLAs can proceed as if a stage succeeded despite visible failure. Below, π<sub>0</sub> continues placement after the object drops.</p>
+    </div>
+    <div class="motivation-videos">
+      <figure><video data-observe-video autoplay muted loop playsinline controls preload="none" poster="./static/images/refresh/baseline-butter.webp" aria-label="Butter task: pi zero continues placement without recovering the dropped object"><source data-src="./static/video/bsl_problem/butter.mp4" type="video/mp4"></video><figcaption><strong>Butter → Basket</strong><span class="fail-tag">Baseline π<sub>0</sub> · Fails to recover</span></figcaption></figure>
+      <figure><video data-observe-video autoplay muted loop playsinline controls preload="none" poster="./static/images/refresh/baseline-orange-juice.webp" aria-label="Orange juice task: pi zero continues placement without recovering the dropped object"><source data-src="./static/video/bsl_problem/orange_juice.mp4" type="video/mp4"></video><figcaption><strong>Orange Juice → Basket</strong><span class="fail-tag">Baseline π<sub>0</sub> · Fails to recover</span></figcaption></figure>
+      <figure><video data-observe-video autoplay muted loop playsinline controls preload="none" poster="./static/images/refresh/baseline-cream-cheese.webp" aria-label="Cream cheese task: pi zero continues placement without recovering the dropped object"><source data-src="./static/video/bsl_problem/cream_cheese.mp4" type="video/mp4"></video><figcaption><strong>Cream Cheese → Basket</strong><span class="fail-tag">Baseline π<sub>0</sub> · Fails to recover</span></figcaption></figure>
+    </div>
+  </div>
+
   <div class="overview-table-block" id="table-1">
     <div class="comparison-title-row">
       <h3>Comprehensive Comparison<span>: Policy design, deployment cost, and False-Completion Benchmark FCSR (%) across VLA &amp; VLM/agent methods</span></h3>
@@ -253,44 +302,19 @@
       <p class="table-note">FCSR on False-Completion Benchmark; latency profiling in Sec. V-I.</p>
     </div>
   </div>
-</section>
-
-<section class="tinted" id="motivation"><div class="section wrap">
-  <div class="section-heading motivation-heading"><p class="eyebrow">02 · Motivation</p><h2>“False Completion” in VLA Models</h2><p>VLAs can proceed as if a stage succeeded despite visible failure. Below, π<sub>0</sub> continues placement after the object drops.</p></div>
-  <div class="motivation-videos">
-    <figure><video data-observe-video autoplay muted loop playsinline controls preload="none" poster="./static/images/refresh/baseline-butter.webp" aria-label="Butter task: pi zero continues placement without recovering the dropped object"><source data-src="./static/video/bsl_problem/butter.mp4" type="video/mp4"></video><figcaption><strong>Butter → Basket</strong><span class="fail-tag">Baseline π<sub>0</sub> · Fails to recover</span></figcaption></figure>
-    <figure><video data-observe-video autoplay muted loop playsinline controls preload="none" poster="./static/images/refresh/baseline-orange-juice.webp" aria-label="Orange juice task: pi zero continues placement without recovering the dropped object"><source data-src="./static/video/bsl_problem/orange_juice.mp4" type="video/mp4"></video><figcaption><strong>Orange Juice → Basket</strong><span class="fail-tag">Baseline π<sub>0</sub> · Fails to recover</span></figcaption></figure>
-    <figure><video data-observe-video autoplay muted loop playsinline controls preload="none" poster="./static/images/refresh/baseline-cream-cheese.webp" aria-label="Cream cheese task: pi zero continues placement without recovering the dropped object"><source data-src="./static/video/bsl_problem/cream_cheese.mp4" type="video/mp4"></video><figcaption><strong>Cream Cheese → Basket</strong><span class="fail-tag">Baseline π<sub>0</sub> · Fails to recover</span></figcaption></figure>
-  </div>
-  <div class="motivation-comparison">
-    <div class="overview-comparison">
-      <figure class="zoom-figure">
-        <button type="button" data-zoom aria-label="Enlarge Figure 2, False Completion in VLAs"><img src="./static/images/refresh/figure-2-vla.webp" width="735" height="771" loading="lazy" alt="Existing VLA with state-dominant progress estimation and unrevised actions."></button>
-        <figcaption><strong>False Completion in VLAs</strong>State-dominant progress bias leads to unrevised trajectories.</figcaption>
-      </figure>
-      <figure class="zoom-figure">
-        <button type="button" data-zoom aria-label="Enlarge Figure 2, Limitations of existing state-of-the-art methods"><img src="./static/images/refresh/figure-2-external.webp" width="875" height="771" loading="lazy" alt="An external VLM or agent sends feedback to the base VLA."></button>
-        <figcaption><strong>External VLM / Agent Feedback</strong>Constrained by the base VLA’s response and incurs high latency.</figcaption>
-      </figure>
-      <figure class="zoom-figure revip-panel">
-        <button type="button" data-zoom aria-label="Enlarge Figure 2, Our ReViP"><img src="./static/images/refresh/figure-2-revip.webp" width="891" height="771" loading="lazy" alt="ReViP conditions action generation on visually verified task progress."></button>
-        <figcaption><strong>Our ReViP</strong>Internalizes visually grounded progress directly into action generation.</figcaption>
-      </figure>
-    </div>
-  </div>
 </div></section>
 
 <section class="section wrap" id="benchmark">
-  <div class="section-heading"><p class="eyebrow">03 · Benchmark</p><h2>False-Completion<br>Benchmark Suite</h2><p>Eight tasks across three controlled visual-progress conflicts, evaluated by SR and conditional FCSR.</p></div>
+  <div class="section-heading"><p class="eyebrow">03 · Benchmark</p><h2>False-Completion<br>Benchmark Suite</h2><p>Three complementary visual-progress conflict settings, evaluated by SR and conditional FCSR.</p></div>
   <div class="benchmark-overview">
     <figure class="benchmark-figure zoom-figure">
       <button type="button" data-zoom aria-label="Expand the False-Completion Benchmark Suite"><img src="./static/images/FC.png" alt="The False-Completion Benchmark Suite: Object Drop, Distractor Swap, and Relayout" loading="lazy" width="1180" height="1285"></button>
       <figcaption>False-Completion Benchmark Suite.</figcaption>
     </figure>
     <div class="benchmark-families">
-      <article class="benchmark-family family-drop"><div><h3>Object Drop</h3><span>5 tasks</span></div><p>Recover a dropped object mid-execution instead of completing an empty placement.</p></article>
-      <article class="benchmark-family family-swap"><div><h3>Distractor Swap</h3><span>2 tasks</span></div><p>Re-identify the instructed target after target–distractor pose swaps.</p></article>
-      <article class="benchmark-family family-relayout"><div><h3>Relayout</h3><span>1 task</span></div><p>Adapt to jointly relocated target objects and goal regions.</p></article>
+      <article class="benchmark-family family-drop"><div><h3>Object Drop</h3></div><p>Invalidates object possession—recover a dropped object mid-execution instead of completing an empty placement.</p></article>
+      <article class="benchmark-family family-swap"><div><h3>Distractor Swap</h3></div><p>Challenges target identity—re-identify the instructed target after target–distractor pose swaps.</p></article>
+      <article class="benchmark-family family-relayout"><div><h3>Relayout</h3></div><p>Breaks demonstration-specific spatial assumptions—adapt to jointly relocated target objects and goal regions.</p></article>
       <div class="metric-callout">
         <strong>FCSR (False-Completion Success Rate)</strong>
         <p>Task completion conditioned strictly on trials that validly reach the conflict.</p>
@@ -359,13 +383,24 @@
 
 <section class="section wrap" id="method">
   <div class="section-heading method-heading"><p class="eyebrow">05 · Methods</p><h2>Visual-Progress Rebalancing</h2><p>ReViP verifies task-stage conditions from current observations to modulate both representations and action attention.</p></div>
-  <figure class="wide-figure zoom-figure">
-    <button type="button" data-zoom aria-label="Expand the ReViP architecture"><img src="./static/images/refresh/method.webp?v=2" alt="ReViP: Visual-Progress Grounding produces stage cues and modulated context tokens; Stage-Aware Attention Rebalancing adjusts attention in the action expert" loading="lazy" width="2481" height="996"></button>
-    <figcaption>Overview of the ReViP framework.</figcaption>
-  </figure>
-  <div class="module-columns">
-    <article><span class="module-pill">Module 1</span><h3>Visual-Progress Grounding</h3><p>A Task-Stage Observer extracts visual-progress cues <em>z<sub>t</sub></em> describing the valid stage and immediate intention, integrated into vision–language features via lightweight FiLM.</p></article>
-    <article><span class="module-pill">Module 2</span><h3>Stage-Aware Attention Rebalancing</h3><p>Stage cues and robot state guide group-wise dual calibration (strength and scale) in the action expert, emphasizing stage-relevant visual regions while retaining proprioception.</p></article>
+  <div class="method-spotlight" id="method-stage" data-spotlight="all">
+    <div class="spotlight-bar" role="tablist" aria-label="Inspect ReViP architecture modules">
+      <button type="button" role="tab" class="spotlight-tab is-active" data-spot="all" aria-selected="true">Full Architecture</button>
+      <button type="button" role="tab" class="spotlight-tab" data-spot="vpg" aria-selected="false">① Visual-Progress Grounding</button>
+      <button type="button" role="tab" class="spotlight-tab" data-spot="saar" aria-selected="false">② Stage-Aware Attention Rebalancing</button>
+    </div>
+    <figure class="wide-figure zoom-figure method-figure-wrap">
+      <button type="button" data-zoom aria-label="Expand the ReViP architecture">
+        <img src="./static/images/refresh/method.png?v=7" alt="ReViP: (a) Visual-Progress Grounding produces stage cues z_t and FiLM-modulated context tokens; (b) Stage-Aware Attention Rebalancing calibrates group-wise signals and spatial weights to adjust attention in the action expert" loading="lazy" width="3214" height="1279">
+        <span class="spot-mask spot-mask-left" aria-hidden="true"></span>
+        <span class="spot-mask spot-mask-right" aria-hidden="true"></span>
+      </button>
+      <figcaption>Overview of the ReViP framework: (a) Visual-Progress Grounding and (b) Stage-Aware Attention Rebalancing.</figcaption>
+    </figure>
+    <div class="module-columns">
+      <article data-module-card="vpg"><span class="module-pill">Module 1 · (a)</span><h3>Visual-Progress Grounding</h3><p>A Task-Stage Observer performs task-stage reasoning to extract visual-progress cues <em>z<sub>t</sub></em> describing the valid stage and immediate intention, integrated into vision–language features via lightweight FiLM.</p></article>
+      <article data-module-card="saar"><span class="module-pill">Module 2 · (b)</span><h3>Stage-Aware Attention Rebalancing</h3><p>Stage cues and robot state guide group-wise dual calibration (strength and scale) with spatial weights <em>w<sub>t</sub></em> in the action expert, emphasizing stage-relevant visual regions while retaining proprioception.</p></article>
+    </div>
   </div>
   <p class="method-efficiency"><strong>Lightweight &amp; Plug-and-Play:</strong> Adds <strong>&lt;0.4% trainable parameters</strong> to the base VLA policy.</p>
   <div class="flash-inline" id="flash">
@@ -395,6 +430,10 @@
     <figure><video data-observe-video autoplay muted loop playsinline controls preload="none" poster="./static/images/refresh/real-small.webp" aria-label="Real-world small-object distractor comparison"><source data-src="./static/video/realworld_benchmark/2-1.mp4" type="video/mp4"></video><figcaption><strong>Small-Object Manipulation</strong><span>Small Cube (+Distractor): 2/10 → 7/10 (Flash)</span></figcaption></figure>
     <figure><video data-observe-video autoplay muted loop playsinline controls preload="none" poster="./static/images/refresh/real-drawer.webp" aria-label="Real-world toy placement and drawer-closing comparison"><source data-src="./static/video/realworld_benchmark/3-1.mp4" type="video/mp4"></video><figcaption><strong>Multi-Stage Drawer Manipulation</strong><span>Toy → Drawer → Close: 4/10 → 8/10</span></figcaption></figure>
   </div>
+  <figure class="real-qual-figure zoom-figure">
+    <button type="button" data-zoom aria-label="Expand qualitative real-world rollouts of ReViP"><img src="./static/images/refresh/real-tasks.png?v=7" width="2905" height="802" loading="lazy" alt="Qualitative real-world rollouts of ReViP under visual-progress conflicts: (a) Visually Similar Distractors, (b) Cluttered Small-Object Distractors, and (c) Continuous Self-Correction under Back-to-Back Drops."></button>
+    <figcaption><strong>Qualitative real-world rollouts of ReViP under visual-progress conflicts.</strong> (a–b) ReViP accurately grounds the target amid visually similar or dense distractors. (c) When the object drops repeatedly mid-rollout, ReViP continuously responds to visual evidence to re-localize and re-pick it.</figcaption>
+  </figure>
   <details class="evidence-details">
     <summary>Real-World Quantitative Summary (10 trials per condition)</summary>
     <div class="table-scroll">
@@ -441,7 +480,27 @@
 </section>
 
 <section class="tinted citation-section" id="citation"><div class="section wrap">
-  <div class="citation-block"><p class="eyebrow">07 · Citation</p><div class="citation-heading"><h2>Citation</h2><button type="button" id="copy-citation">Copy BibTeX</button></div><pre id="bibtex">@article{li2026revip,
+  <div class="conclusion-block" id="conclusion">
+    <p class="eyebrow">07 · Conclusion &amp; Key Contributions</p>
+    <div class="contributions-box" aria-label="Key contributions">
+      <p class="contributions-label">Key Contributions</p>
+      <div class="contributions-grid">
+        <article>
+          <span>01 · Benchmark &amp; Diagnostics</span>
+          <p>Formalize <em>false completion</em>, build the <strong>False-Completion Benchmark</strong>, and diagnose a <em>state-dominant progress bias</em>.</p>
+        </article>
+        <article>
+          <span>02 · ReViP &amp; ReViP-Flash</span>
+          <p>Internalize visual stage verification via <strong>Visual-Progress Grounding</strong> &amp; <strong>Attention Rebalancing</strong>, plus in-policy distillation.</p>
+        </article>
+        <article>
+          <span>03 · Plug-and-Play Gains</span>
+          <p>Achieve SOTA across simulation and real-world tasks on 3 VLA backbones with <strong>&lt;0.4% extra parameters</strong>.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div class="citation-block"><p class="eyebrow">08 · Citation</p><div class="citation-heading"><h2>Citation</h2><button type="button" id="copy-citation">Copy BibTeX</button></div><pre id="bibtex">@article{li2026revip,
   title={Empowering Vision-Language-Action Models to Respond to Visual Evidence},
   author={Zhuohao Li and Yinghao Li and Jian-Jian Jiang and Lang Zhou and
     Tianyu Zhang and Jiadong Yin and Mu Lin and Yi-Lin Wei and
